@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>koneat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="app-shell">
+
+  <!-- =======================================================================
+       0. AUTENTICAÇÃO: LOGIN | CRIE SUA CONTA | RECUPERE ACESSO | REDEFINIR | CÓDIGO
+       ======================================================================= -->
+  <section id="screen-auth" class="auth-screen active bg-black text-white no-scrollbar">
+
+    <!-- Vista 0A: Login -->
+    <div id="auth-view-login" class="auth-view relative flex-1 flex flex-col justify-between px-6 pt-14 pb-5 overflow-hidden">
+      <div class="auth-glow-tl" aria-hidden="true"></div>
+      <div class="auth-glow-br" aria-hidden="true"></div>
+
+      <div class="relative z-10 w-full max-w-[380px] mx-auto flex-1 flex flex-col justify-center">
+        <div class="text-center mb-9">
+          <h1 class="text-[28px] font-black tracking-[0.14em] text-white uppercase leading-none">KONEAT</h1>
+          <p class="text-[11px] font-medium tracking-[0.26em] text-[#9CA3AF] uppercase mt-2">O COMEÇO</p>
+        </div>
+
+        <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-[13px] font-semibold text-white mb-2">E-mail</label>
+            <input
+              id="login-email"
+              type="email"
+              autocomplete="email"
+              placeholder="Digite seu e-mail."
+              class="auth-input w-full h-[52px] rounded-2xl bg-transparent border border-white/25 focus:border-white/75 px-4 text-[14px] text-white placeholder-[#71717A] outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-[13px] font-semibold text-white mb-2">Senha</label>
+            <div class="relative flex items-center">
+              <input
+                id="login-password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Digite sua senha."
+                class="auth-input w-full h-[52px] rounded-2xl bg-transparent border border-white/25 focus:border-white/75 pl-4 pr-12 text-[14px] text-white placeholder-[#71717A] outline-none"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility('login-password', this)"
+                aria-label="Mostrar ou ocultar senha"
+                class="absolute right-3.5 text-[#71717A] hover:text-zinc-300 p-1"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <button
+              type="submit"
+              class="w-full h-[50px] rounded-full bg-white hover:bg-zinc-100 active:bg-zinc-200 text-black text-[13px] font-extrabold tracking-[0.14em] uppercase flex items-center justify-center gap-2.5"
+            >
+              <span>ENTRAR</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="my-5 flex items-center gap-4">
+          <div class="flex-1 h-[1px] bg-white/15"></div>
+          <span class="text-[12px] text-[#9CA3AF] font-medium">Ou</span>
+          <div class="flex-1 h-[1px] bg-white/15"></div>
+        </div>
+
+        <button
+          type="button"
+          onclick="handleGoogleAuth()"
+          class="w-full h-[50px] rounded-full bg-transparent border border-white/25 hover:border-white/55 active:bg-white/10 text-white text-[14px] font-medium flex items-center justify-center gap-3"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.87z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.26v3.1C3.23 21.3 7.31 24 12 24z" />
+            <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.26C.46 8.21 0 10.05 0 12s.46 3.79 1.26 5.38l4.02-3.1z" />
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.23 2.7 1.26 6.62l4.02 3.1c.95-2.85 3.6-4.97 6.72-4.97z" />
+          </svg>
+          <span class="h-4 w-[1px] bg-white/20"></span>
+          <span>Continuar com o Google</span>
+        </button>
+
+        <div class="mt-6 flex items-center justify-center gap-3 text-[13px] text-[#A1A1AA]">
+          <button type="button" onclick="showAuthView('register')" class="underline underline-offset-4 hover:text-white">
+            Criar nova conta
+          </button>
+          <span class="text-[#71717A]">•</span>
+          <button type="button" onclick="showAuthView('recover')" class="underline underline-offset-4 hover:text-white">
+            Recuperar acesso
+          </button>
+        </div>
+      </div>
+
+      <footer class="relative z-10 text-center pt-4">
+        <p class="text-[12px] text-[#9CA3AF]">© 2027 Systendance.</p>
+      </footer>
+    </div>
+
+    <!-- Vista 0B: Crie sua conta -->
+    <div id="auth-view-register" class="auth-view hidden flex-1 flex flex-col justify-between px-6 pt-6 pb-5">
+      <header class="h-10 flex items-center shrink-0">
+        <button type="button" onclick="showAuthView('login')" class="inline-flex items-center gap-2.5 text-[14px] font-medium text-white hover:opacity-80">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Voltar ao login</span>
+        </button>
+      </header>
+
+      <div class="w-full max-w-[380px] mx-auto flex-1 flex flex-col justify-center py-4">
+        <div class="text-center mb-7">
+          <h2 class="text-[20px] font-extrabold tracking-[0.04em] text-white uppercase">CRIE SUA CONTA</h2>
+          <p class="text-[13px] font-medium text-[#D4D4D8] mt-1.5">Preencha com seus dados para começar.</p>
+        </div>
+
+        <form onsubmit="handleRegisterSubmit(event)" class="space-y-4">
+          <div>
+            <label for="reg-handle" class="block text-[13px] font-semibold text-white mb-2">Nome de usuário</label>
+            <input
+              id="reg-handle"
+              type="text"
+              autocomplete="username"
+              placeholder="Crie um @usuário"
+              class="auth-input w-full h-[50px] rounded-2xl bg-transparent border border-white/25 focus:border-white/75 px-4 text-[14px] text-white placeholder-[#71717A] outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="reg-email" class="block text-[13px] font-semibold text-white mb-2">E-mail</label>
+            <input
+              id="reg-email"
+              type="email"
+              autocomplete="email"
+              placeholder="Digite seu e-mail"
+              class="auth-input w-full h-[50px] rounded-2xl bg-transparent border border-white/25 focus:border-white/75 px-4 text-[14px] text-white placeholder-[#71717A] outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="reg-phone" class="block text-[13px] font-semibold text-white mb-2">Número de celular (opcional)</label>
+            <input
+              id="reg-phone"
+              type="tel"
+              autocomplete="tel"
+              placeholder="(00) 00000-0000"
+              class="auth-input w-full h-[50px] rounded-2xl bg-transparent border border-white/25 focus:border-white/75 px-4 text-[14px] text-white placeholder-[#71717A] outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="reg-password" class="block text-[13px] font-semibold text-white mb-2">Criar nova senha</label>
+            <div class="relative flex items-center">
+              <input
+                id="reg-password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Crie uma senha (mín. 8 caracteres)"
+                class="auth-input w-full h-[50px] rounded-2xl bg-transparent border border-white/25 focus:border-white/75 pl-4 pr-12 text-[14px] text-white placeholder-[#71717A] outline-none"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility('reg-password', this)"
+                aria-label="Mostrar ou ocultar senha"
+                class="absolute right-3.5 text-[#71717A] hover:text-zinc-400 p-1"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <button
+              type="submit"
+              class="w-full h-[52px] rounded-full bg-white hover:bg-zinc-100 active:bg-zinc-200 text-black text-[14px] font-extrabold tracking-[0.06em] uppercase flex items-center justify-center gap-2.5"
+            >
+              <span>CONTINUAR</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-6 h-[1px] w-full bg-white/15"></div>
+      </div>
+
+      <footer class="text-center pt-3">
+        <p class="text-[12px] text-[#9CA3AF]">© 2027 Systendance.</p>
+      </footer>
+    </div>
+
+    <!-- Vista 0C: Recupere seu acesso -->
+    <div id="auth-view-recover" class="auth-view hidden flex-1 flex flex-col justify-between px-6 pt-6 pb-5">
+      <header class="h-10 flex items-center shrink-0">
+        <button type="button" onclick="showAuthView('login')" class="inline-flex items-center gap-2.5 text-[14px] font-medium text-white hover:opacity-80">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Voltar ao login</span>
+        </button>
+      </header>
+
+      <div class="w-full max-w-[380px] mx-auto flex-1 flex flex-col justify-center py-4">
+        <div class="text-center mb-8">
+          <h2 class="text-[20px] font-extrabold tracking-[0.04em] text-white uppercase">RECUPERE SEU ACESSO</h2>
+          <p class="text-[13px] font-medium text-[#D4D4D8] mt-1.5">Enviaremos um código para verificar seu e-mail.</p>
+        </div>
+
+        <form onsubmit="handleRecoverSubmit(event)" class="space-y-5">
+          <div>
+            <label for="rec-contact" class="block text-[13px] font-semibold text-white mb-2">E-mail ou Número</label>
+            <input
+              id="rec-contact"
+              type="text"
+              autocomplete="email"
+              placeholder="E-mail ou número com DDD"
+              class="auth-input w-full h-[50px] rounded-2xl bg-transparent border border-white/25 focus:border-white/75 px-4 text-[14px] text-white placeholder-[#71717A] outline-none"
+            />
+          </div>
+
+          <div class="pt-1">
+            <button
+              type="submit"
+              class="w-full h-[52px] rounded-full bg-white hover:bg-zinc-100 active:bg-zinc-200 text-black text-[14px] font-extrabold tracking-[0.06em] uppercase flex items-center justify-center gap-2.5"
+            >
+              <span>ENVIAR CÓDIGO</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="my-6 h-[1px] w-full bg-white/15"></div>
+
+        <p class="text-center text-[13.5px] text-white">
+          Deseja alterar sua senha?
+          <button type="button" onclick="showAuthView('reset')" class="underline underline-offset-4 text-[#D4D4D8] hover:text-white ml-1">
+            Redefinir senha
+          </button>
+        </p>
+      </div>
+
+      <footer class="text-center pt-3">
+        <p class="text-[12px] text-[#9CA3AF]">© 2027 Systendance.</p>
+      </footer>
+    </div>
+
+    <!-- Vista 0D: Redefinir sua senha -->
+    <div id="auth-view-reset" class="auth-view hidden flex-1 flex flex-col justify-between px-6 pt-6 pb-5">
+      <header class="h-10 flex items-center shrink-0">
+        <button type="button" onclick="showAuthView('recover')" class="inline-flex items-center gap-2.5 text-[14px] font-medium text-white hover:opacity-80">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Voltar</span>
+        </button>
+      </header>
+
+      <div class="w-full max-w-[380px] mx-auto flex-1 flex flex-col justify-center py-4">
+        <div class="text-center mb-8">
+          <h2 class="text-[20px] font-extrabold tracking-[0.04em] text-white uppercase">REDEFINIR SUA SENHA</h2>
+          <p class="text-[13px] font-medium text-[#D4D4D8] mt-1.5">Informe uma nova senha e confirme para continuar.</p>
+        </div>
+
+        <form onsubmit="handleResetPasswordSubmit(event)" class="space-y-4">
+          <div>
+            <label for="reset-new-password" class="block text-[13px] font-semibold text-white mb-2">Nova senha</label>
+            <div class="relative flex items-center">
+              <input
+                id="reset-new-password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Digite sua nova senha"
+                class="auth-input w-full h-[50px] rounded-2xl bg-transparent border border-white/25 focus:border-white/75 pl-4 pr-12 text-[14px] text-white placeholder-[#71717A] outline-none"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility('reset-new-password', this)"
+                aria-label="Mostrar ou ocultar nova senha"
+                class="absolute right-3.5 text-[#71717A] hover:text-zinc-400 p-1"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="reset-confirm-password" class="block text-[13px] font-semibold text-white mb-2">Confirmar nova senha</label>
+            <div class="relative flex items-center">
+              <input
+                id="reset-confirm-password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Digite novamente sua senha"
+                class="auth-input w-full h-[50px] rounded-2xl bg-transparent border border-white/25 focus:border-white/75 pl-4 pr-12 text-[14px] text-white placeholder-[#71717A] outline-none"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility('reset-confirm-password', this)"
+                aria-label="Mostrar ou ocultar confirmação de senha"
+                class="absolute right-3.5 text-[#71717A] hover:text-zinc-400 p-1"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <button
+              type="submit"
+              class="w-full h-[52px] rounded-full bg-white hover:bg-zinc-100 active:bg-zinc-200 text-black text-[14px] font-extrabold tracking-[0.06em] uppercase flex items-center justify-center gap-2.5"
+            >
+              <span>SALVAR SENHA</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-6 h-[1px] w-full bg-white/15"></div>
+      </div>
+
+      <footer class="text-center pt-3">
+        <p class="text-[12px] text-[#9CA3AF]">© 2027 Systendance.</p>
+      </footer>
+    </div>
+
+    <!-- Vista 0E: Confirme seu e-mail -->
+    <div id="auth-view-verify" class="auth-view hidden flex-1 flex flex-col justify-between px-6 pt-6 pb-5">
+      <header class="h-10 flex items-center shrink-0">
+        <button type="button" onclick="handleVerifyBack()" class="inline-flex items-center gap-2.5 text-[14px] font-medium text-white hover:opacity-80">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Voltar</span>
+        </button>
+      </header>
+
+      <div class="w-full max-w-[380px] mx-auto flex-1 flex flex-col justify-center py-4">
+        <div class="text-center mb-12">
+          <h2 class="text-[20px] font-extrabold tracking-[0.04em] text-white uppercase">CONFIRME SEU E-MAIL</h2>
+          <p class="text-[13px] font-medium text-[#D4D4D8] mt-1.5">Enviaremos um código para confirmar seu e-mail.</p>
+        </div>
+
+        <form onsubmit="handleVerifyCodeSubmit(event)" class="space-y-8">
+          <div>
+            <input
+              id="verify-code-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              autocomplete="one-time-code"
+              placeholder="Digite o código"
+              class="w-full bg-transparent border-0 border-b border-white/75 focus:border-white pb-2.5 text-[16px] text-white placeholder-[#8E8E93] outline-none tracking-[0.18em]"
+            />
+          </div>
+
+          <div>
+            <button
+              type="submit"
+              class="w-full h-[52px] rounded-full bg-white hover:bg-zinc-100 active:bg-zinc-200 text-black text-[14px] font-extrabold tracking-[0.06em] uppercase flex items-center justify-center"
+            >
+              VERIFICAR CÓDIGO
+            </button>
+          </div>
+        </form>
+
+        <p class="mt-6 text-center text-[13.5px] text-white">
+          Não recebeu nenhum código?
+          <button type="button" onclick="handleResendCode()" class="underline underline-offset-4 text-[#A1A1AA] hover:text-white ml-1">
+            Reenviar código
+          </button>
+        </p>
+      </div>
+
+      <footer class="text-center pt-3">
+        <p class="text-[12px] text-[#9CA3AF]">© 2027 Systendance.</p>
+      </footer>
+    </div>
+
+  </section>
+
+  <!-- =======================================================================
+       1. TELA HOME
+       ======================================================================= -->
+  <section id="screen-home" class="screen bg-white text-black no-scrollbar">
+    <header class="sticky top-0 z-30 bg-white border-b border-[#EFEFEF] px-4 h-12 flex items-center justify-between shrink-0">
+      <span class="text-[23px] font-extrabold tracking-tight text-black leading-none">koneat</span>
+      <div class="flex items-center text-black">
+        <button type="button" onclick="openToast('Nenhuma notificação nova no momento')" class="p-1.5 rounded-full hover:bg-zinc-100 relative" aria-label="Notificações">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="px-4 pt-3 pb-2.5 bg-white">
+      <div id="stories-container" class="flex items-start gap-3.5 overflow-x-auto no-scrollbar"></div>
+    </div>
+
+    <main id="feed-container" class="flex-1 flex flex-col"></main>
+  </section>
+
+  <!-- =======================================================================
+       1B. TELA PESQUISAR
+       ======================================================================= -->
+  <section id="screen-search" class="screen bg-white text-black no-scrollbar">
+    <header class="sticky top-0 z-30 bg-white px-4 pt-5 pb-3 shrink-0">
+      <div class="w-full h-[46px] rounded-full bg-[#EFEFEF] px-4 flex items-center gap-3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+        </svg>
+        <span class="w-[1px] h-5 bg-[#9CA3AF]/60 shrink-0" aria-hidden="true"></span>
+        <input
+          id="search-screen-input"
+          type="text"
+          oninput="renderSearch()"
+          placeholder="Pesquisar"
+          class="w-full bg-transparent text-[15px] text-black placeholder-[#52525B] outline-none"
+        />
+        <button type="button" id="search-clear-btn" onclick="clearSearchInput()" aria-label="Limpar pesquisa" class="hidden text-xs font-bold text-zinc-500 hover:text-black px-1">
+          ✕
+        </button>
+      </div>
+    </header>
+
+    <main id="search-results-container" class="flex-1 flex flex-col"></main>
+  </section>
+
+  <!-- =======================================================================
+       2. TELA PLUS / CRIAR
+       ======================================================================= -->
+  <section id="screen-create" class="screen bg-black text-white no-scrollbar">
+    <header class="px-4 h-14 flex items-center justify-between bg-black shrink-0 border-b border-white/[0.08]">
+      <button type="button" onclick="closeCreateScreen()" class="w-9 h-9 flex items-center justify-center text-white hover:opacity-75" aria-label="Fechar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-6 h-full">
+        <button type="button" data-mode="POST" onclick="setCreateMode('POST')" class="create-mode-btn h-full flex items-center text-[13px] font-bold tracking-wider text-white border-b-2 border-white">
+          POST
+        </button>
+        <button type="button" data-mode="STORY" onclick="setCreateMode('STORY')" class="create-mode-btn h-full flex items-center text-[13px] font-bold tracking-wider text-[#71717A] border-b-2 border-transparent hover:text-white">
+          STORY
+        </button>
+        <button type="button" data-mode="VIRAL" onclick="setCreateMode('VIRAL')" class="create-mode-btn h-full flex items-center text-[13px] font-bold tracking-wider text-[#71717A] border-b-2 border-transparent hover:text-white">
+          VIRAL
+        </button>
+      </div>
+
+      <button type="button" onclick="togglePreviewAspect()" class="w-9 h-9 flex items-center justify-center text-white hover:opacity-75" title="Alternar enquadramento">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+          <line x1="9" y1="4" x2="9" y2="20"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="px-4 py-3 flex items-center justify-between shrink-0">
+      <button type="button" onclick="triggerGalleryPicker()" class="flex items-center gap-1.5 text-[15px] font-bold text-white active:opacity-70">
+        <span id="gallery-label">Galeria</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <button type="button" id="btn-publish" onclick="handleCreateNextStep()" class="px-4 py-1.5 rounded-full text-[13px] font-bold flex items-center gap-1">
+        <span id="btn-publish-label">Avançar</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <input type="file" id="media-file-input" accept="image/*,video/*" class="hidden" onchange="handleMediaFileSelect(event)" />
+    </div>
+
+    <div class="flex-1 relative flex flex-col items-center justify-center px-6 overflow-hidden">
+      <div id="create-empty-canvas" onclick="triggerGalleryPicker()" class="flex flex-col items-center justify-center text-center cursor-pointer py-12 px-6">
+        <p id="create-center-hint" class="text-[14px] font-medium text-[#71717A]">
+          Adicione imagens ou vídeos feed
+        </p>
+      </div>
+
+      <div id="create-selected-stage" class="hidden w-full h-full flex flex-col justify-between py-2">
+        <div id="create-media-preview-wrap" class="relative w-full flex-1 max-h-[58dvh] rounded-2xl overflow-hidden bg-zinc-950 border border-white/10 flex items-center justify-center">
+          <img id="create-preview-img" class="hidden w-full h-full object-contain" alt="Preview" />
+          <video id="create-preview-video" class="hidden w-full h-full object-contain" controls playsinline muted></video>
+          <button type="button" onclick="clearSelectedMedia()" class="absolute top-3 right-3 bg-black/75 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20">
+            Trocar
+          </button>
+        </div>
+
+        <div id="create-caption-wrap" class="w-full pt-3 pb-2">
+          <input
+            id="create-caption"
+            type="text"
+            placeholder="Escreva uma descrição..."
+            class="w-full bg-white/[0.09] border border-white/15 focus:border-white/50 rounded-full px-4 py-2.5 text-xs text-white placeholder-zinc-400 outline-none"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       3. TELA VÍDEO / Virais start
+       ======================================================================= -->
+  <section id="screen-reels" class="screen bg-black text-white no-scrollbar relative">
+    <header class="sticky top-0 z-30 bg-black px-4 h-14 flex items-center justify-between shrink-0">
+      <span id="reels-header-title" class="text-[17px] font-extrabold tracking-wide text-white">Virais start</span>
+      <div class="flex items-center gap-4 text-white relative">
+        <button type="button" onclick="go('search')" class="p-1.5 rounded-full hover:bg-white/10" aria-label="Buscar Vídeos">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="reels-menu-btn" onclick="toggleViralDecisionsSheet(event)" class="p-1.5 rounded-full hover:bg-white/10" aria-label="Decisões">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+
+        <div id="viral-decisions-sheet" class="hidden fixed top-[54px] right-[max(12px,calc(50%-228px))] w-[238px] bg-white text-black rounded-[20px] shadow-[0_14px_40px_rgba(0,0,0,0.55)] overflow-hidden z-50" onclick="event.stopPropagation()">
+          <div class="px-4 py-3.5 flex items-center gap-3 border-b border-zinc-200/80">
+            <button type="button" onclick="closeViralDecisionsSheet()" class="p-1 -ml-1 rounded-full hover:bg-zinc-100 text-black" aria-label="Voltar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+            <span class="text-[16px] font-bold text-[#111111]">Decisões</span>
+          </div>
+
+          <div class="py-1.5">
+            <button type="button" onclick="handleViralDecision('not-interested')" class="w-full px-4 py-3 flex items-center gap-3.5 hover:bg-zinc-100 active:bg-zinc-200/70 text-left">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <line x1="5.3" y1="18.7" x2="18.7" y2="5.3"></line>
+              </svg>
+              <span class="text-[15px] font-medium text-[#18181B]">Não tenho interesse</span>
+            </button>
+
+            <button type="button" onclick="handleViralDecision('report')" class="w-full px-4 py-3 flex items-center gap-3.5 hover:bg-zinc-100 active:bg-zinc-200/70 text-left">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                <line x1="4" y1="22" x2="4" y2="15"></line>
+              </svg>
+              <span class="text-[15px] font-medium text-[#18181B]">Denunciar</span>
+            </button>
+
+            <button type="button" onclick="handleViralDecision('block')" class="w-full px-4 py-3 flex items-center gap-3.5 hover:bg-zinc-100 active:bg-zinc-200/70 text-left">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+              <span class="text-[15px] font-medium text-[#18181B]">Bloquear</span>
+            </button>
+          </div>
+
+          <div class="px-4 py-2.5 border-t border-zinc-100 bg-zinc-50/50">
+            <p class="text-[12px] font-medium text-[#6B7280]">Koneat start • 1.1.4</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="viral-decisions-backdrop" class="hidden fixed inset-0 z-20" onclick="closeViralDecisionsSheet()"></div>
+
+    <div id="reels-feed" class="no-scrollbar"></div>
+  </section>
+
+  <!-- =======================================================================
+       4. TELA PERFIL (3 pontinhos abrem a suíte completa de Configurações)
+       ======================================================================= -->
+  <section id="screen-profile" class="screen bg-white text-black no-scrollbar relative">
+    <header class="sticky top-0 z-30 bg-white border-b border-black/[0.08] px-4 h-12 flex items-center justify-between">
+      <span id="profile-header-handle" class="text-sm font-bold text-black opacity-0">@usuario</span>
+      <div class="flex items-center gap-1.5 relative">
+        <button type="button" onclick="openToast('Mensagens diretas em breve')" class="p-1.5 rounded-full hover:bg-zinc-100" aria-label="Mensagens">
+          <svg width="24" height="22" viewBox="0 0 32 28" aria-hidden="true">
+            <path d="M15.8 2C7.9 2 2 6.6 2 12.5c0 4.8 4.1 8.7 10 10l7.7 3.2-.8-4.1c6.8-.9 11.1-4.3 11.1-9.1C30 6.7 24.1 2 15.8 2Z" fill="#929297" />
+            <circle cx="10" cy="12.5" r="1.65" fill="#fff" />
+            <circle cx="16" cy="12.5" r="1.65" fill="#fff" />
+            <circle cx="22" cy="12.5" r="1.65" fill="#fff" />
+          </svg>
+        </button>
+
+        <button type="button" id="profile-dots-btn" onclick="openSettingsModal('profile')" class="p-1.5 rounded-full hover:bg-zinc-100" aria-label="Configurações">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000000">
+            <circle cx="12" cy="5" r="1.8"></circle>
+            <circle cx="12" cy="12" r="1.8"></circle>
+            <circle cx="12" cy="19" r="1.8"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="px-5 pt-[22px]">
+      <div class="flex items-center gap-6">
+        <div class="relative shrink-0 cursor-pointer" onclick="triggerAvatarUpload()">
+          <div id="profile-avatar-box" class="w-[84px] h-[84px] rounded-full bg-[#F1F3F5] flex items-center justify-center overflow-hidden">
+            <svg id="profile-default-silhouette" class="w-full h-full" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="41" r="14.5" fill="#8E959E"></circle>
+              <path d="M12 100C13 75 28 62 50 62C72 62 87 75 88 100Z" fill="#8E959E"></path>
+            </svg>
+            <img id="profile-custom-img" src="" alt="Foto de perfil" class="hidden w-full h-full object-cover" />
+          </div>
+          <div class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-black border-2 border-white flex items-center justify-center text-white shadow-xs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+          <input type="file" id="avatar-file-input" accept="image/*" class="hidden" onchange="handleAvatarFileChange(event)" />
+        </div>
+
+        <div class="flex-1 grid grid-cols-3 text-center">
+          <div>
+            <div id="stat-posts-count" class="text-[17px] font-bold text-black leading-tight">0</div>
+            <div class="text-[12px] text-[#4B5563] mt-0.5">posts</div>
+          </div>
+          <div>
+            <div id="stat-followers-count" class="text-[17px] font-bold text-black leading-tight">0</div>
+            <div class="text-[12px] text-[#4B5563] mt-0.5">seguidores</div>
+          </div>
+          <div>
+            <div id="stat-following-count" class="text-[17px] font-bold text-black leading-tight">0</div>
+            <div class="text-[12px] text-[#4B5563] mt-0.5">seguindo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3.5">
+        <p id="profile-name-display" class="hidden text-[13px] font-bold text-black"></p>
+        <p id="profile-bio-display" class="hidden text-[13px] text-black leading-snug"></p>
+      </div>
+
+      <div class="mt-[22px] grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="openEditProfileModal()" class="bg-[#EFEFEF] hover:bg-[#E4E4E7] active:bg-zinc-300 text-black font-bold text-[13px] py-1.5 rounded-lg">
+          Editar perfil
+        </button>
+        <button type="button" onclick="openShareSheet()" class="bg-[#EFEFEF] hover:bg-[#E4E4E7] active:bg-zinc-300 text-black font-bold text-[13px] py-1.5 rounded-lg">
+          Compartilhar perfil
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4 grid grid-cols-3 border-b border-[#EFEFEF]">
+      <button type="button" onclick="setProfileTab('todos')" id="ptab-todos" class="py-2.5 flex flex-col items-center gap-1 border-b-2 border-black text-black">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span class="text-[12px] font-bold">Todos</span>
+      </button>
+
+      <button type="button" onclick="setProfileTab('reposts')" id="ptab-reposts" class="py-2.5 flex flex-col items-center gap-1 border-b-2 border-transparent text-[#8E8E93] hover:text-black">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="17 1 21 5 17 9"></polyline>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+          <polyline points="7 23 3 19 7 15"></polyline>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+        </svg>
+        <span class="text-[12px] font-semibold">Reposts</span>
+      </button>
+
+      <button type="button" onclick="setProfileTab('marcacoes')" id="ptab-marcacoes" class="py-2.5 flex flex-col items-center gap-1 border-b-2 border-transparent text-[#8E8E93] hover:text-black">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9.8 5.2L12 3l2.2 2.2H18a2 2 0 0 1 2 2v10.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.2a2 2 0 0 1 2-2h3.8z"></path>
+          <circle cx="12" cy="10.2" r="2.2"></circle>
+          <path d="M8.2 16.8c.7-1.6 2.1-2.5 3.8-2.5s3.1.9 3.8 2.5"></path>
+        </svg>
+        <span class="text-[12px] font-semibold">Marcações</span>
+      </button>
+    </div>
+
+    <div id="profile-content-area" class="flex-1 flex flex-col"></div>
+  </section>
+
+  <!-- =======================================================================
+       5. BARRA DE NAVEGAÇÃO INFERIOR ADAPTATIVA
+       ======================================================================= -->
+  <nav id="bottom-nav" class="nav theme-light hidden" aria-label="Navegação Principal">
+    <button type="button" id="nav-home" onclick="go('home')" aria-label="Home">
+      <svg id="icon-home" width="24" height="24" viewBox="0 0 24 24" fill="#000000" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.8 L21 10.8 V20.5 H14.8 V14.6 H9.2 V20.5 H3 V10.8 Z"></path>
+      </svg>
+    </button>
+
+    <button type="button" id="nav-reels" onclick="go('reels')" aria-label="Virais start">
+      <svg id="icon-reels" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="3" width="18" height="18" rx="5" stroke="#000000" stroke-width="2" fill="none"></rect>
+        <polygon points="10 8.5 16 12 10 15.5 10 8.5" stroke="#000000" stroke-width="1.9" stroke-linejoin="round" fill="none"></polygon>
+      </svg>
+    </button>
+
+    <button type="button" id="nav-create" onclick="openCreateFromNavPlus()" aria-label="Criar">
+      <svg id="icon-create" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="3" width="18" height="18" rx="5" stroke="#000000" stroke-width="2" fill="none"></rect>
+        <line x1="12" y1="8" x2="12" y2="16" stroke="#000000" stroke-width="2" stroke-linecap="round"></line>
+        <line x1="8" y1="12" x2="16" y2="12" stroke="#000000" stroke-width="2" stroke-linecap="round"></line>
+      </svg>
+    </button>
+
+    <button type="button" id="nav-search" onclick="go('search')" aria-label="Pesquisar">
+      <svg id="icon-search" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7.5"></circle>
+        <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+      </svg>
+    </button>
+
+    <button type="button" id="nav-profile" onclick="go('profile')" aria-label="Perfil">
+      <div id="nav-profile-icon-wrap" class="w-7 h-7 rounded-full flex items-center justify-center overflow-hidden">
+        <svg id="icon-profile-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9.5"></circle>
+          <circle cx="12" cy="9.5" r="3"></circle>
+          <path d="M6.8 18.8c1.1-2.2 3-3.3 5.2-3.3s4.1 1.1 5.2 3.3"></path>
+        </svg>
+        <img id="nav-profile-img" src="" alt="Perfil" class="hidden w-full h-full object-cover rounded-full border border-black/20" />
+      </div>
+    </button>
+  </nav>
+
+  <!-- =======================================================================
+       6. TELA SOBREPOSTA: EDITAR PERFIL
+       ======================================================================= -->
+  <div id="edit-profile-modal" class="hidden fixed inset-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-[65] bg-white text-black flex flex-col overflow-hidden">
+    <header class="px-4 h-14 flex items-center justify-between border-b border-[#EFEFEF] shrink-0">
+      <button type="button" onclick="closeEditProfileModal()" class="w-9 h-9 flex items-center justify-center text-black hover:bg-zinc-100 rounded-full" aria-label="Fechar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <h2 class="text-[16px] font-bold text-black">Editar perfil</h2>
+
+      <button type="button" onclick="saveEditedProfile()" class="edit-profile-gray-pill text-[13px] font-bold px-5 py-2 rounded-full">
+        Salvar
+      </button>
+    </header>
+
+    <div class="flex-1 overflow-y-auto px-4 pb-10 no-scrollbar">
+      <div class="py-6 flex flex-col items-center">
+        <div onclick="triggerAvatarUpload()" class="relative w-[92px] h-[92px] rounded-full bg-[#F1F3F5] overflow-hidden cursor-pointer flex items-center justify-center">
+          <svg id="edit-avatar-silhouette" class="w-full h-full" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <defs>
+              <clipPath id="above-camera-bar">
+                <rect x="0" y="0" width="100" height="70"></rect>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#above-camera-bar)">
+              <circle cx="50" cy="29" r="14.5" fill="#8E959E"></circle>
+              <circle cx="50" cy="81.5" r="32" fill="#8E959E"></circle>
+            </g>
+          </svg>
+          <img id="edit-avatar-preview" src="" alt="" class="hidden w-full h-full object-cover" />
+          <div class="absolute bottom-0 inset-x-0 h-[28px] bg-black/45 flex items-center justify-center">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+        </div>
+        <button type="button" onclick="triggerAvatarUpload()" class="mt-2.5 text-[13px] font-semibold text-black hover:underline">
+          Adicionar ou alterar foto
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="bg-[#F4F6F9] rounded-2xl px-4 py-3">
+          <label class="block text-[12px] font-bold text-black mb-1">Nome</label>
+          <input id="input-edit-name" type="text" placeholder="Escreva seu nome..." class="w-full bg-transparent text-[14px] text-black placeholder-[#94A3B8] outline-none" />
+        </div>
+
+        <div class="bg-[#F4F6F9] rounded-2xl px-4 py-3">
+          <label class="block text-[12px] font-bold text-black mb-1">Nome de usuário</label>
+          <input id="input-edit-handle" type="text" placeholder="Escreva seu nome..." class="w-full bg-transparent text-[14px] text-black placeholder-[#94A3B8] outline-none" />
+        </div>
+
+        <div class="bg-[#F4F6F9] rounded-2xl px-4 py-3">
+          <label class="block text-[12px] font-bold text-black mb-1">Sobre mim</label>
+          <textarea id="input-edit-bio" rows="2" placeholder="Escreva algo sobre você..." class="w-full bg-transparent text-[14px] text-black placeholder-[#94A3B8] outline-none resize-none"></textarea>
+        </div>
+
+        <div class="bg-[#F4F6F9] rounded-2xl px-4 py-3">
+          <label class="block text-[12px] font-bold text-black mb-1">Data de nascimento</label>
+          <input id="input-edit-birth" type="text" placeholder="DD/MM/AAAA" class="w-full bg-transparent text-[14px] text-black placeholder-[#94A3B8] outline-none" />
+          <p class="text-[11px] text-[#64748B] mt-1">Somente você pode ver isso</p>
+        </div>
+
+        <div class="bg-[#F4F6F9] rounded-2xl px-4 py-3">
+          <label class="block text-[12px] font-bold text-black mb-1">Gênero</label>
+          <input id="input-edit-gender" type="text" placeholder="Masculino ou feminino" class="w-full bg-transparent text-[14px] text-black placeholder-[#94A3B8] outline-none" />
+          <p class="text-[11px] text-[#64748B] mt-1">Somente você pode ver isso</p>
+        </div>
+      </div>
+
+      <div class="mt-5 divide-y divide-[#EFEFEF] border-t border-b border-[#EFEFEF]">
+        <button type="button" onclick="openEditFieldSheet('contact')" class="w-full py-3.5 flex items-center justify-between text-left active:bg-zinc-50">
+          <span class="text-[14px] font-medium text-black">Contato</span>
+          <div class="flex items-center gap-2 text-[#94A3B8]">
+            <span id="edit-count-contact" class="text-[14px]">0</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </button>
+
+        <button type="button" onclick="openEditFieldSheet('link')" class="w-full py-3.5 flex items-center justify-between text-left active:bg-zinc-50">
+          <span class="text-[14px] font-medium text-black">Link</span>
+          <div class="flex items-center gap-2 text-[#94A3B8]">
+            <span id="edit-count-link" class="text-[14px]">0</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </button>
+
+        <button type="button" onclick="openEditFieldSheet('location')" class="w-full py-3.5 flex items-center justify-between text-left active:bg-zinc-50">
+          <span class="text-[14px] font-medium text-black">Localização</span>
+          <div class="flex items-center gap-2 text-[#94A3B8]">
+            <span id="edit-count-location" class="text-[14px]">0</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </button>
+
+        <button type="button" onclick="openSettingsModal('edit-profile')" class="w-full py-3.5 flex items-center justify-between text-left active:bg-zinc-50">
+          <span class="text-[14px] font-medium text-black">Configurações de informações pessoais</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       6B. BOTTOM SHEETS DO EDITAR PERFIL
+       ======================================================================= -->
+  <div id="edit-field-sheet-backdrop" class="hidden fixed inset-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-[68] bg-black/55 flex items-end" onclick="closeEditFieldSheet()">
+    <div class="w-full bg-white text-black rounded-t-[26px] pt-5 pb-7 px-5 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-4 border-b border-[#EFEFEF]">
+        <h3 id="edit-field-sheet-title" class="text-[17px] font-bold text-black">Contato</h3>
+        <button type="button" onclick="closeEditFieldSheet()" class="w-8 h-8 flex items-center justify-center rounded-full text-zinc-500 hover:bg-zinc-100" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="sheet-panel-contact" class="hidden pt-4 space-y-4">
+        <div class="border border-[#E5E7EB] rounded-2xl px-4 py-3">
+          <label for="input-sheet-contact" class="block text-[12px] font-bold text-black mb-1">WhatsApp / Telefone</label>
+          <input id="input-sheet-contact" type="tel" placeholder="+55 (11) 99999-9999" class="w-full bg-transparent text-[14px] text-black placeholder-[#94A3B8] outline-none" />
+        </div>
+        <div class="flex justify-end pt-1">
+          <button type="button" onclick="confirmEditFieldSheet()" class="edit-profile-gray-pill text-[13px] font-bold px-5 py-2.5 rounded-full">
+            Salvar alterações
+          </button>
+        </div>
+      </div>
+
+      <div id="sheet-panel-link" class="hidden pt-4 space-y-3">
+        <div class="border border-[#E5E7EB] rounded-2xl px-4 py-3">
+          <label for="input-sheet-link-url" class="block text-[12px] font-bold text-black mb-1">URL do Link</label>
+          <input id="input-sheet-link-url" type="url" placeholder="https://seusite.com.br" class="w-full bg-transparent text-[14px] text-black placeholder-[#94A3B8] outline-none" />
+        </div>
+        <div class="border border-[#E5E7EB] rounded-2xl px-4 py-3">
+          <label for="input-sheet-link-title" class="block text-[12px] font-bold text-black mb-1">Título / Nome Personalizado</label>
+          <input id="input-sheet-link-title" type="text" placeholder="Ex: Meu Site" class="w-full bg-transparent text-[14px] text-black placeholder-[#94A3B8] outline-none" />
+        </div>
+        <div class="flex justify-end pt-2">
+          <button type="button" onclick="confirmEditFieldSheet()" class="edit-profile-gray-pill text-[13px] font-bold px-5 py-2.5 rounded-full">
+            Salvar alterações
+          </button>
+        </div>
+      </div>
+
+      <div id="sheet-panel-location" class="hidden pt-4 space-y-4">
+        <div class="border border-[#E5E7EB] rounded-2xl px-4 py-3">
+          <label for="input-sheet-location" class="block text-[12px] font-bold text-black mb-1">Cidade e Estado</label>
+          <input id="input-sheet-location" type="text" placeholder="Ex: São Paulo, SP" class="w-full bg-transparent text-[14px] text-black placeholder-[#94A3B8] outline-none" />
+        </div>
+        <div class="flex justify-end pt-1">
+          <button type="button" onclick="confirmEditFieldSheet()" class="edit-profile-gray-pill text-[13px] font-bold px-5 py-2.5 rounded-full">
+            Salvar alterações
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       7. TELA SOBREPOSTA: CONFIGURAÇÕES COMPLETA (KONEAT / SYSTENDANCE)
+       ======================================================================= -->
+  <div id="settings-modal" class="hidden" aria-label="Configurações">
+    <div id="settings-drawer-shell">
+
+      <!-- 7.1 CONFIGURAÇÕES PRINCIPAL -->
+      <section id="cfg-screen-config" class="cfg-screen active">
+        <header class="cfg-header">
+          <div class="cfg-header-left">
+            <button type="button" class="cfg-icon-btn" onclick="closeSettingsModal()" aria-label="Voltar ao perfil">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </button>
+            <h1 class="cfg-title">Configurações</h1>
+          </div>
+        </header>
+
+        <main class="cfg-list no-scrollbar">
+          <div class="cfg-brand-banner-wrap" aria-label="Systendance">
+            <svg width="26" height="30" viewBox="0 0 36 42" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="systendanceGradLeft" x1="10" y1="8" x2="8" y2="39" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00b4ff"/>
+                  <stop offset="55%" stop-color="#0066ff"/>
+                  <stop offset="100%" stop-color="#0014e6"/>
+                </linearGradient>
+                <linearGradient id="systendanceGradRight" x1="26" y1="3" x2="24" y2="35" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00c6ff"/>
+                  <stop offset="55%" stop-color="#0066ff"/>
+                  <stop offset="100%" stop-color="#0014e6"/>
+                </linearGradient>
+              </defs>
+              <path d="M4 17C4 11.5 8.5 8 14 8V29.5C14 35 9.5 38.5 4 38.5V17Z" fill="url(#systendanceGradLeft)"/>
+              <path d="M20 12C20 6.5 24.5 3 30 3V24.5C30 30 25.5 33.5 20 33.5V12Z" fill="url(#systendanceGradRight)"/>
+            </svg>
+            <span class="cfg-brand-banner-name">Systendance</span>
+          </div>
+
+          <div class="cfg-hero-row cfg-clickable" onclick="goSettingsScreen('central-contas')">
+            <div class="cfg-hero-left">
+              <div class="cfg-hero-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9.5"></circle>
+                  <circle cx="12" cy="9.5" r="2.6"></circle>
+                  <path d="M6.8 18.8a6.2 6.2 0 0 1 10.4 0"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="cfg-hero-title">Central de contas</div>
+                <div class="cfg-hero-subtitle">Veja suas informações</div>
+              </div>
+            </div>
+            <div class="cfg-chevron-right">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <div class="cfg-group-label">Como você usa o Koneat</div>
+          <div class="cfg-group-list">
+            <div class="cfg-item-pill cfg-clickable" onclick="goSettingsScreen('notificacoes')">
+              <div class="cfg-item-left">
+                <div class="cfg-outline-icon">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                </div>
+                <div class="cfg-item-text-wrap">
+                  <span class="cfg-item-title">Notificações</span>
+                  <span class="cfg-item-sub" id="statusNotifText" style="display:none;">Ativadas</span>
+                </div>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="cfg-item-pill cfg-clickable" onclick="goSettingsScreen('privacidade-conta')">
+              <div class="cfg-item-left">
+                <div class="cfg-outline-icon">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1" fill="currentColor"></circle></svg>
+                </div>
+                <div class="cfg-item-text-wrap">
+                  <span class="cfg-item-title">Privacidade da conta</span>
+                  <span class="cfg-item-sub" id="statusPrivText" style="display:none;">Conta privada</span>
+                </div>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="cfg-item-pill cfg-clickable" onclick="goSettingsScreen('idiomas')">
+              <div class="cfg-item-left">
+                <div class="cfg-outline-icon">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="3" y1="12" x2="21" y2="12"></line><path d="M12 3a14 14 0 0 1 3.6 9 14 14 0 0 1-3.6 9 14 14 0 0 1-3.6-9 14 14 0 0 1 3.6-9z"></path></svg>
+                </div>
+                <div class="cfg-item-text-wrap">
+                  <span class="cfg-item-title">Idiomas</span>
+                  <span class="cfg-item-sub" id="subtitleIdioma" style="display:none;">Português (Brasil)</span>
+                </div>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="cfg-item-pill cfg-clickable" onclick="goSettingsScreen('atividades')">
+              <div class="cfg-item-left">
+                <div class="cfg-outline-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </div>
+                <span class="cfg-item-title">Ver minhas atividades</span>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg-group-label">Mais moldes úteis</div>
+          <div class="cfg-group-list">
+            <div class="cfg-item-pill cfg-clickable" onclick="goSettingsScreen('bloqueios')">
+              <div class="cfg-item-left">
+                <div class="cfg-outline-icon">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line></svg>
+                </div>
+                <span class="cfg-item-title">Contas bloqueadas</span>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="cfg-item-pill cfg-clickable" onclick="goSettingsScreen('privacidade')">
+              <div class="cfg-item-left">
+                <div class="cfg-outline-icon">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-3.5 7-9V6l-7-3-7 3v6c0 5.5 7 9 7 9z"></path><polyline points="9.5 12 11.2 13.7 14.8 10.2"></polyline></svg>
+                </div>
+                <span class="cfg-item-title">Política de Privacidade</span>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="cfg-item-pill cfg-clickable" onclick="goSettingsScreen('termos')">
+              <div class="cfg-item-left">
+                <div class="cfg-outline-icon">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><polyline points="14 3 14 8 19 8"></polyline><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="13" y2="17"></line></svg>
+                </div>
+                <span class="cfg-item-title">Termos e Políticas</span>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg-group-label">Opções pessoais e suporte</div>
+          <div class="cfg-group-list">
+            <div class="cfg-item-pill cfg-clickable" onclick="goSettingsScreen('deletar-conta')">
+              <div class="cfg-item-left">
+                <div class="cfg-outline-icon">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                </div>
+                <span class="cfg-item-title">Deletar minha conta</span>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="cfg-item-pill cfg-clickable" onclick="goSettingsScreen('ajuda')">
+              <div class="cfg-item-left">
+                <div class="cfg-outline-icon">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.7-2.5 2.4-2.5 2.4"></path><circle cx="12" cy="16.5" r="0.8" fill="currentColor"></circle></svg>
+                </div>
+                <span class="cfg-item-title">Suporte</span>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="cfg-item-pill cfg-clickable" onclick="goSettingsScreen('mudar-conta')">
+              <div class="cfg-item-left">
+                <div class="cfg-outline-icon">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="17 3 21 7 17 11"></polyline>
+                    <line x1="4" y1="7" x2="21" y2="7"></line>
+                    <polyline points="7 13 3 17 7 21"></polyline>
+                    <line x1="3" y1="17" x2="20" y2="17"></line>
+                  </svg>
+                </div>
+                <div class="cfg-item-text-wrap">
+                  <span class="cfg-item-title">Mudar de conta</span>
+                  <span class="cfg-item-sub" id="subtitleActiveAccount">@usuário</span>
+                </div>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="cfg-item-pill cfg-clickable" onclick="goSettingsScreen('sair')">
+              <div class="cfg-item-left">
+                <div class="cfg-outline-icon">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"></path>
+                    <polyline points="7 8 3 12 7 16"></polyline>
+                    <line x1="3" y1="12" x2="15" y2="12"></line>
+                  </svg>
+                </div>
+                <span class="cfg-item-title">Quero sair</span>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+          </div>
+        </main>
+      </section>
+
+      <!-- 7.2 CENTRAL DE CONTAS -->
+      <section id="cfg-screen-central-contas" class="cfg-screen">
+        <header class="cfg-sub-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-sub-header-title">Central de contas</h1>
+        </header>
+        <main class="cfg-subscreen-scroll no-scrollbar">
+          <div class="cfg-surface-card">
+            <div class="cfg-row-link" onclick="settingsToast('Visualizando informações da conta')">
+              <div>
+                <div class="cfg-row-title">Ver conta</div>
+                <div class="cfg-row-desc">Confira as informações da sua conta e gerencie suas preferências.</div>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+            <div class="cfg-row-link" onclick="settingsToast('Alterar senha')">
+              <div>
+                <div class="cfg-row-title">Alterar senha</div>
+                <div class="cfg-row-desc">Escolha uma nova senha para sua conta.</div>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg-surface-card">
+            <div class="cfg-card-group-title">Informações pessoais</div>
+            <div class="cfg-personal-field">
+              <span class="cfg-personal-label">Nome de usuário</span>
+              <span class="cfg-personal-value" id="ccUsername">@usuário</span>
+            </div>
+            <div class="cfg-personal-field">
+              <span class="cfg-personal-label">Nome</span>
+              <span class="cfg-personal-value" id="ccName"></span>
+            </div>
+            <div class="cfg-personal-field">
+              <span class="cfg-personal-label">Status de conta</span>
+              <span class="cfg-personal-value" id="ccStatus">Ativa</span>
+            </div>
+            <div class="cfg-personal-field">
+              <span class="cfg-personal-label">Data de nascimento</span>
+              <span class="cfg-personal-value" id="ccBirth"></span>
+            </div>
+            <div class="cfg-personal-field">
+              <span class="cfg-personal-label">Gênero</span>
+              <span class="cfg-personal-value" id="ccGender"></span>
+            </div>
+          </div>
+        </main>
+      </section>
+
+      <!-- 7.3 NOTIFICAÇÕES -->
+      <section id="cfg-screen-notificacoes" class="cfg-screen">
+        <header class="cfg-sub-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-sub-header-title">Notificações</h1>
+        </header>
+        <main class="cfg-subscreen-scroll no-scrollbar">
+          <div class="cfg-surface-card">
+            <div class="cfg-card-group-title">Canais de recebimento</div>
+            <div class="cfg-switch-row">
+              <span class="cfg-switch-label">Ativar aviso via Push</span>
+              <label class="cfg-switch"><input type="checkbox" class="notif-toggle" checked><span class="cfg-slider"></span></label>
+            </div>
+            <div class="cfg-switch-row">
+              <span class="cfg-switch-label">Ativar aviso via E-mail</span>
+              <label class="cfg-switch"><input type="checkbox" class="notif-toggle" checked><span class="cfg-slider"></span></label>
+            </div>
+          </div>
+
+          <div class="cfg-surface-card">
+            <div class="cfg-card-group-title">Suas atividades</div>
+            <div class="cfg-switch-row">
+              <span class="cfg-switch-label">Novos seguidores e pedidos</span>
+              <label class="cfg-switch"><input type="checkbox" class="notif-toggle" checked><span class="cfg-slider"></span></label>
+            </div>
+            <div class="cfg-switch-row">
+              <span class="cfg-switch-label">Curtidas e reações</span>
+              <label class="cfg-switch"><input type="checkbox" class="notif-toggle" checked><span class="cfg-slider"></span></label>
+            </div>
+            <div class="cfg-switch-row">
+              <span class="cfg-switch-label">Comentários e respostas</span>
+              <label class="cfg-switch"><input type="checkbox" class="notif-toggle" checked><span class="cfg-slider"></span></label>
+            </div>
+            <div class="cfg-switch-row">
+              <span class="cfg-switch-label">Menções e marcações</span>
+              <label class="cfg-switch"><input type="checkbox" class="notif-toggle" checked><span class="cfg-slider"></span></label>
+            </div>
+            <div class="cfg-switch-row">
+              <span class="cfg-switch-label">Mensagens</span>
+              <label class="cfg-switch"><input type="checkbox" class="notif-toggle" checked><span class="cfg-slider"></span></label>
+            </div>
+            <div class="cfg-switch-row">
+              <span class="cfg-switch-label">Publicações de perfis que você segue</span>
+              <label class="cfg-switch"><input type="checkbox" class="notif-toggle" checked><span class="cfg-slider"></span></label>
+            </div>
+          </div>
+
+          <div class="cfg-surface-card">
+            <div class="cfg-card-group-title">Atualizações</div>
+            <div class="cfg-switch-row">
+              <span class="cfg-switch-label">Avisos e novidades</span>
+              <label class="cfg-switch"><input type="checkbox" class="notif-toggle" checked><span class="cfg-slider"></span></label>
+            </div>
+          </div>
+        </main>
+        <div class="cfg-floating-save-wrap">
+          <button type="button" class="cfg-btn-save-pill" onclick="saveNotifications()">Salvar notificações</button>
+        </div>
+      </section>
+
+      <!-- 7.4 PRIVACIDADE DA CONTA -->
+      <section id="cfg-screen-privacidade-conta" class="cfg-screen">
+        <header class="cfg-sub-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-sub-header-title">Privacidade da conta</h1>
+        </header>
+        <main class="cfg-subscreen-scroll no-scrollbar">
+          <div class="cfg-option-stack">
+            <div class="cfg-choice-card-item" data-privacy="Conta pública" onclick="choosePrivacyCard(this)">
+              <div>
+                <div class="cfg-choice-card-title">Conta pública</div>
+                <div class="cfg-choice-card-sub">Qualquer pessoa poderá ver seus posts, virais e stories, suas atividades externas estará expostas.</div>
+              </div>
+              <div class="cfg-radio-dot"></div>
+            </div>
+
+            <div class="cfg-choice-card-item selected" data-privacy="Conta privada" onclick="choosePrivacyCard(this)">
+              <div>
+                <div class="cfg-choice-card-title">Conta privada</div>
+                <div class="cfg-choice-card-sub">Quando sua conta é privada, somente os seguidores que você aprova poderão ver o que você compartilhar, como fotos, vídeos, stories bem como sua lista de seguidores e pessoas que você segue.</div>
+              </div>
+              <div class="cfg-radio-dot"></div>
+            </div>
+          </div>
+        </main>
+        <div class="cfg-floating-save-wrap">
+          <button type="button" class="cfg-btn-save-pill" onclick="savePrivacy()">Salvar alterações</button>
+        </div>
+      </section>
+
+      <!-- 7.5 IDIOMAS -->
+      <section id="cfg-screen-idiomas" class="cfg-screen">
+        <header class="cfg-sub-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-sub-header-title">Selecione seu idioma</h1>
+        </header>
+        <main class="cfg-subscreen-scroll no-scrollbar">
+          <div class="cfg-list-group-label">Idiomas sugeridos</div>
+          <div class="cfg-option-stack">
+            <div class="cfg-choice-card-item selected" data-lang="Português (Brasil)" onclick="chooseLangCard(this)">
+              <div>
+                <div class="cfg-choice-card-title">Português (Brasil)</div>
+                <div class="cfg-choice-card-sub">Português (Brasil)</div>
+              </div>
+              <div class="cfg-radio-dot"></div>
+            </div>
+            <div class="cfg-choice-card-item" data-lang="English (UK)" onclick="chooseLangCard(this)">
+              <div>
+                <div class="cfg-choice-card-title">English (UK)</div>
+                <div class="cfg-choice-card-sub">Inglês (UK)</div>
+              </div>
+              <div class="cfg-radio-dot"></div>
+            </div>
+            <div class="cfg-choice-card-item" data-lang="Español (España)" onclick="chooseLangCard(this)">
+              <div>
+                <div class="cfg-choice-card-title">Español (España)</div>
+                <div class="cfg-choice-card-sub">Espanhol (España)</div>
+              </div>
+              <div class="cfg-radio-dot"></div>
+            </div>
+          </div>
+
+          <div class="cfg-list-group-label">Outros idiomas</div>
+          <div class="cfg-option-stack">
+            <div class="cfg-choice-card-item" data-lang="English (US)" onclick="chooseLangCard(this)">
+              <div>
+                <div class="cfg-choice-card-title">English (US)</div>
+                <div class="cfg-choice-card-sub">Inglês (US)</div>
+              </div>
+              <div class="cfg-radio-dot"></div>
+            </div>
+            <div class="cfg-choice-card-item" data-lang="Français (France)" onclick="chooseLangCard(this)">
+              <div>
+                <div class="cfg-choice-card-title">Français (France)</div>
+                <div class="cfg-choice-card-sub">Francês (France)</div>
+              </div>
+              <div class="cfg-radio-dot"></div>
+            </div>
+            <div class="cfg-choice-card-item" data-lang="Italiano" onclick="chooseLangCard(this)">
+              <div>
+                <div class="cfg-choice-card-title">Italiano</div>
+                <div class="cfg-choice-card-sub">Italiano</div>
+              </div>
+              <div class="cfg-radio-dot"></div>
+            </div>
+          </div>
+        </main>
+        <div class="cfg-floating-save-wrap">
+          <button type="button" class="cfg-btn-save-pill" onclick="saveLanguage()">Salvar idioma</button>
+        </div>
+      </section>
+
+      <!-- 7.6 MINHAS ATIVIDADES -->
+      <section id="cfg-screen-atividades" class="cfg-screen">
+        <header class="cfg-sub-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-sub-header-title">Minhas atividades</h1>
+        </header>
+        <main class="cfg-subscreen-scroll no-scrollbar">
+          <div class="cfg-list-group-label">Resumo da conta</div>
+          <div class="cfg-metric-stack">
+            <div class="cfg-metric-card" data-metric="Curtidas">
+              <div>
+                <div class="cfg-metric-count" id="act-curtidas">0</div>
+                <div class="cfg-metric-label">Curtidas</div>
+              </div>
+              <button type="button" class="cfg-trash-btn" onclick="clearMetric('act-curtidas', 'Curtidas')" aria-label="Limpar Curtidas">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              </button>
+            </div>
+            <div class="cfg-metric-card" data-metric="Comentários">
+              <div>
+                <div class="cfg-metric-count" id="act-comentarios">0</div>
+                <div class="cfg-metric-label">Comentários</div>
+              </div>
+              <button type="button" class="cfg-trash-btn" onclick="clearMetric('act-comentarios', 'Comentários')" aria-label="Limpar Comentários">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              </button>
+            </div>
+            <div class="cfg-metric-card" data-metric="Reposts">
+              <div>
+                <div class="cfg-metric-count" id="act-reposts">0</div>
+                <div class="cfg-metric-label">Reposts</div>
+              </div>
+              <button type="button" class="cfg-trash-btn" onclick="clearMetric('act-reposts', 'Reposts')" aria-label="Limpar Reposts">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              </button>
+            </div>
+            <div class="cfg-metric-card" data-metric="Marcações">
+              <div>
+                <div class="cfg-metric-count" id="act-marcacoes">0</div>
+                <div class="cfg-metric-label">Marcações</div>
+              </div>
+              <button type="button" class="cfg-trash-btn" onclick="clearMetric('act-marcacoes', 'Marcações')" aria-label="Limpar Marcações">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              </button>
+            </div>
+            <div class="cfg-metric-card" data-metric="Encaminhamentos">
+              <div>
+                <div class="cfg-metric-count" id="act-encaminhamentos">0</div>
+                <div class="cfg-metric-label">Encaminhamentos</div>
+              </div>
+              <button type="button" class="cfg-trash-btn" onclick="clearMetric('act-encaminhamentos', 'Encaminhamentos')" aria-label="Limpar Encaminhamentos">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              </button>
+            </div>
+            <div class="cfg-metric-card" data-metric="Pesquisas recentes">
+              <div>
+                <div class="cfg-metric-count" id="act-pesquisas">0</div>
+                <div class="cfg-metric-label">Pesquisas recentes</div>
+              </div>
+              <button type="button" class="cfg-trash-btn" onclick="clearMetric('act-pesquisas', 'Pesquisas recentes')" aria-label="Limpar Pesquisas recentes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cfg-list-group-label">Conteúdos compartilhados</div>
+          <div class="cfg-metric-stack">
+            <div class="cfg-metric-card" data-metric="Posts">
+              <div>
+                <div class="cfg-metric-count" id="act-posts">0</div>
+                <div class="cfg-metric-label">Posts</div>
+              </div>
+              <button type="button" class="cfg-trash-btn" onclick="clearMetric('act-posts', 'Posts')" aria-label="Limpar Posts">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              </button>
+            </div>
+            <div class="cfg-metric-card" data-metric="Stories">
+              <div>
+                <div class="cfg-metric-count" id="act-stories">0</div>
+                <div class="cfg-metric-label">Stories</div>
+              </div>
+              <button type="button" class="cfg-trash-btn" onclick="clearMetric('act-stories', 'Stories')" aria-label="Limpar Stories">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              </button>
+            </div>
+            <div class="cfg-metric-card" data-metric="Virais">
+              <div>
+                <div class="cfg-metric-count" id="act-virais">0</div>
+                <div class="cfg-metric-label">Virais</div>
+              </div>
+              <button type="button" class="cfg-trash-btn" onclick="clearMetric('act-virais', 'Virais')" aria-label="Limpar Virais">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"></polyline><path d="M18 7l-1 12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 7"></path><path d="M9 7V4h6v3"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cfg-list-group-label">Histórico de atividades</div>
+          <div class="cfg-surface-card">
+            <div class="cfg-history-row">
+              <span class="cfg-history-title">Entrou na conta</span>
+              <span class="cfg-history-time">Há 1 hora</span>
+            </div>
+            <div class="cfg-history-row">
+              <span class="cfg-history-title">Conta criada no Koneat</span>
+              <span class="cfg-history-time">Recentemente</span>
+            </div>
+            <div class="cfg-history-row">
+              <span class="cfg-history-title">Atualizações</span>
+              <span class="cfg-history-time">Alterações recentes na conta</span>
+            </div>
+          </div>
+        </main>
+        <div class="cfg-floating-save-wrap">
+          <button type="button" class="cfg-btn-save-pill" onclick="settingsToast('Alterações salvas')">Salvar alterações</button>
+        </div>
+      </section>
+
+      <!-- 7.7 CONTAS BLOQUEADAS -->
+      <section id="cfg-screen-bloqueios" class="cfg-screen">
+        <header class="cfg-sub-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-sub-header-title">Contas bloqueadas</h1>
+        </header>
+        <div class="cfg-search-box">
+          <div class="cfg-search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" class="cfg-search-input" placeholder="Explorar contas">
+          </div>
+        </div>
+        <div class="cfg-tabs-bar">
+          <button type="button" class="cfg-tab-btn active" onclick="switchBlockTab(event, 'cfg-tab-bloqueadas')">Bloqueadas</button>
+          <button type="button" class="cfg-tab-btn" onclick="switchBlockTab(event, 'cfg-tab-restritas')">Restritas</button>
+        </div>
+        <div class="cfg-subscreen-scroll no-scrollbar">
+          <div id="cfg-tab-bloqueadas" class="cfg-tab-panel active">
+            <div class="cfg-empty-msg" id="cfgBlockedListMsg">Ainda não há contas bloqueadas ou restritas</div>
+          </div>
+          <div id="cfg-tab-restritas" class="cfg-tab-panel">
+            <div class="cfg-empty-msg">Ainda não há contas bloqueadas ou restritas</div>
+          </div>
+        </div>
+        <div class="cfg-floating-save-wrap">
+          <button type="button" class="cfg-btn-save-pill" onclick="settingsToast('Alterações salvas')">Salvar alterações</button>
+        </div>
+      </section>
+
+      <!-- 7.8 POLÍTICA DE PRIVACIDADE -->
+      <section id="cfg-screen-privacidade" class="cfg-screen">
+        <header class="cfg-legal-top-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-legal-top-title">Política de Privacidade</h1>
+        </header>
+        <main class="cfg-subscreen-scroll cfg-legal-scroll no-scrollbar">
+          <section class="cfg-legal-card">
+            <h2>POLÍTICA DE PRIVACIDADE — KONEAT START</h2>
+            <p>O KONEAT lite respeita a privacidade dos usuários e busca tratar seus dados pessoais de forma transparente, segura e compatível com a legislação aplicável, incluindo a Lei Geral de Proteção de Dados Pessoais (LGPD).</p>
+            <ol>
+              <li><strong>Dados coletados:</strong> A plataforma poderá tratar dados fornecidos pelo usuário durante o cadastro e o uso do serviço, bem como informações técnicas para funcionamento e segurança.</li>
+              <li><strong>Finalidades do tratamento:</strong> Os dados poderão ser utilizados para administrar contas, disponibilizar funcionalidades, prestar suporte e cumprir obrigações legais.</li>
+              <li><strong>Publicidade:</strong> Quando houver publicidade personalizada, o KONEAT informará as práticas aplicáveis e respeitará os requisitos legais e as escolhas dos usuários.</li>
+              <li><strong>Compartilhamento:</strong> Os dados poderão ser compartilhados com prestadores de serviços necessários à operação da plataforma ou autoridades com fundamento legal.</li>
+              <li><strong>Segurança e conservação:</strong> Adotamos medidas técnicas e administrativas razoáveis para proteger os dados pessoais.</li>
+              <li><strong>Direitos dos usuários:</strong> O usuário poderá solicitar informações sobre o tratamento de seus dados e exercer direitos como acesso, correção e exclusão.</li>
+              <li><strong>Exclusão da conta:</strong> O usuário poderá solicitar a exclusão da conta pelos meios disponibilizados pela plataforma.</li>
+            </ol>
+          </section>
+        </main>
+        <div class="cfg-legal-footer-bar">
+          <input type="checkbox" id="chkPrivacidade" class="cfg-legal-check-muted" checked disabled>
+          <label for="chkPrivacidade">Eu concordo com a Política de Privacidade.</label>
+        </div>
+      </section>
+
+      <!-- 7.9 TERMOS E POLÍTICAS -->
+      <section id="cfg-screen-termos" class="cfg-screen">
+        <header class="cfg-legal-top-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-legal-top-title">Termos e Políticas</h1>
+        </header>
+        <main class="cfg-subscreen-scroll cfg-legal-scroll no-scrollbar">
+          <section class="cfg-legal-card">
+            <h2>TERMOS DE USO — KONEAT START</h2>
+            <p>Bem-vindo ao KONEAT Lite, uma rede social criada para conectar pessoas, compartilhar conteúdos e promover interações em um ambiente seguro e respeitoso.</p>
+            <p>Ao criar uma conta ou utilizar a plataforma, você declara que leu e concorda com estes Termos de Uso e com as políticas complementares do KONEAT.</p>
+            <ol>
+              <li><strong>Uso da plataforma:</strong> O usuário compromete-se a utilizar o KONEAT de maneira legal, responsável e respeitosa, sem prejudicar outros usuários ou comprometer a segurança da rede.</li>
+              <li><strong>Informações verdadeiras:</strong> É proibido utilizar a plataforma para fraudes, falsidade de identidade, personificação de terceiros ou criação de perfis destinados a enganar outras pessoas.</li>
+              <li><strong>Responsabilidade pelo conteúdo:</strong> Cada usuário é responsável pelo conteúdo que publica, incluindo textos, fotos, vídeos, comentários e mensagens, devendo respeitar a legislação aplicável e os direitos de terceiros.</li>
+              <li><strong>Cumprimento das regras:</strong> O KONEAT poderá remover conteúdos, limitar funcionalidades, suspender ou encerrar contas que violem estes Termos ou as políticas da plataforma.</li>
+              <li><strong>Atualizações:</strong> Estes Termos poderão ser atualizados para acompanhar mudanças na plataforma, na legislação e nas medidas de segurança.</li>
+            </ol>
+          </section>
+
+          <section class="cfg-legal-card">
+            <h2>DIRETRIZES DA COMUNIDADE</h2>
+            <p>O KONEAT Lite valoriza a liberdade de expressão, o respeito e a convivência entre pessoas com opiniões diferentes.</p>
+            <p><strong>Não permitimos:</strong></p>
+            <ul>
+              <li>Ofensas direcionadas, humilhação, assédio ou perseguição a outros usuários.</li>
+              <li>Ameaças, intimidação ou incentivo à violência.</li>
+              <li>Discurso de ódio ou ataques contra pessoas por características protegidas pela legislação.</li>
+              <li>Divulgação de informações privadas de terceiros sem autorização.</li>
+              <li>Perfis falsos utilizados para enganar, fraudar ou prejudicar outras pessoas.</li>
+              <li>Conteúdos que incentivem atividades ilegais ou violem os direitos de terceiros.</li>
+            </ul>
+          </section>
+
+          <section class="cfg-legal-card">
+            <h2>POLÍTICA DE CONTEÚDO E SEGURANÇA</h2>
+            <p>Para proteger a comunidade, o KONEAT Lite não permite a publicação, distribuição ou promoção de determinados conteúdos proibidos:</p>
+            <ol>
+              <li>Exploração ou abuso sexual infantil.</li>
+              <li>Conteúdo sexual ilegal ou não consensual.</li>
+              <li>Ameaças sérias ou incentivo à violência.</li>
+              <li>Fraudes, golpes, phishing, malware e links maliciosos.</li>
+              <li>Spam, solicitações fraudulentas e manipulação de métricas.</li>
+            </ol>
+          </section>
+
+          <section class="cfg-legal-card">
+            <h2>POLÍTICA DE PUBLICIDADE</h2>
+            <p>O KONEAT Lite permite campanhas publicitárias e ações comerciais autorizadas, com o objetivo de conectar empresas, profissionais, marcas e público.</p>
+            <ul>
+              <li><strong>Transparência:</strong> Anúncios deverão ser identificados como publicidade ou conteúdo patrocinado.</li>
+              <li><strong>Práticas proibidas:</strong> Não são permitidos anúncios que promovam golpes, produtos ilegais ou alegações enganosas.</li>
+            </ul>
+          </section>
+        </main>
+        <div class="cfg-legal-footer-bar">
+          <input type="checkbox" id="chkTermos" class="cfg-legal-check-muted" checked disabled>
+          <label for="chkTermos">Eu concordo com os Termos de Uso do Koneat.</label>
+        </div>
+      </section>
+
+      <!-- 7.10 DELETAR MINHA CONTA -->
+      <section id="cfg-screen-deletar-conta" class="cfg-screen">
+        <header class="cfg-sub-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-sub-header-title">Deletar minha conta</h1>
+        </header>
+        <main class="cfg-subscreen-scroll no-scrollbar" style="padding: 8px 20px 32px;">
+          <h2 class="cfg-delete-intro-title">Excluir ou desativar?</h2>
+          <p class="cfg-delete-intro-desc">
+            Se quiser sair do <strong>KONEAT</strong> temporariamente, apenas desative sua conta. Se você optar por excluir sua conta, não será possível recuperá-la após 30 dias.
+          </p>
+
+          <div>
+            <div class="cfg-delete-choice-item" onclick="openAccountSheet('deactivate')">
+              <div>
+                <div class="cfg-row-title">Desativar conta</div>
+                <div class="cfg-row-desc">Ninguém pode ver sua conta, inclusive todo o conteúdo que está armazenado nela. Reative sua conta e recupere todo o conteúdo a qualquer momento.</div>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="cfg-delete-choice-item" onclick="openAccountSheet('delete')">
+              <div>
+                <div class="cfg-row-title">Excluir conta permanentemente</div>
+                <div class="cfg-row-desc">Sua conta e conteúdo serão excluídos permanentemente. Você pode cancelar a solicitação de exclusão reativando sua conta em 30 dias.</div>
+              </div>
+              <div class="cfg-chevron-right">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <div class="cfg-sheet-backdrop" id="sheetDelete" onclick="if(event.target===this) closeDeleteSheet()">
+          <div class="cfg-bottom-sheet">
+            <div class="cfg-sheet-handle"></div>
+            <h2 class="cfg-sheet-title" id="sheetAccountTitle">Excluir conta</h2>
+            <p class="cfg-sheet-desc" id="sheetAccountDesc">Para sua segurança, digite sua senha de acesso para confirmar a exclusão definitiva da conta.</p>
+            <div class="cfg-delete-form-group">
+              <label for="deletePasswordInput" class="cfg-delete-label">Digite sua senha / PIN</label>
+              <input type="password" id="deletePasswordInput" class="cfg-delete-input" placeholder="Sua senha atual">
+            </div>
+            <div class="cfg-sheet-corner-actions">
+              <button type="button" class="cfg-btn-save-pill" id="btnConfirmAccountAction" onclick="confirmAccountAction()">Confirmar exclusão</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7.11 SUPORTE -->
+      <section id="cfg-screen-ajuda" class="cfg-screen">
+        <header class="cfg-sub-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-sub-header-title">Suporte</h1>
+        </header>
+        <main class="cfg-subscreen-scroll no-scrollbar" style="padding: 8px 18px 96px;">
+          <h2 class="cfg-help-hero-title">Como podemos ajudar?</h2>
+
+          <div class="cfg-support-option-list">
+            <div class="cfg-support-option-card selected" data-topic="Alguém está se passando por mim." onclick="selectSupportTopic(this)">
+              <div class="cfg-support-option-left">
+                <div class="cfg-support-option-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <circle cx="12" cy="17" r="0.8" fill="currentColor"></circle>
+                  </svg>
+                </div>
+                <span class="cfg-support-option-text">Alguém está se passando por você?</span>
+              </div>
+              <div class="cfg-support-radio-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="cfg-support-option-card" data-topic="Deixe um feedback" onclick="selectSupportTopic(this)">
+              <div class="cfg-support-option-left">
+                <div class="cfg-support-option-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9.5"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12.5"></line>
+                    <circle cx="12" cy="16.2" r="0.8" fill="currentColor"></circle>
+                  </svg>
+                </div>
+                <span class="cfg-support-option-text">Deixe um feedback</span>
+              </div>
+              <div class="cfg-support-radio-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="cfg-support-option-card" data-topic="Outro assunto" onclick="selectSupportTopic(this)">
+              <div class="cfg-support-option-left">
+                <div class="cfg-support-option-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9.5"></circle>
+                    <path d="M9.4 9.5a2.6 2.6 0 0 1 5.1.9c0 1.7-2.5 2.4-2.5 2.4"></path>
+                    <circle cx="12" cy="16.5" r="0.8" fill="currentColor"></circle>
+                  </svg>
+                </div>
+                <span class="cfg-support-option-text">Outro assunto</span>
+              </div>
+              <div class="cfg-support-radio-check" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg-support-describe-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span class="cfg-support-describe-title">Descreva seu problema</span>
+          </div>
+
+          <div class="cfg-support-textarea-box">
+            <textarea
+              id="supportMessageInput"
+              class="cfg-support-textarea"
+              maxlength="500"
+              placeholder="Conte pra gente o que aconteceu...&#10;Quanto mais detalhes, melhor!"
+              oninput="updateSupportCounter()"
+            ></textarea>
+            <span class="cfg-support-char-count" id="supportCharCount">0/500</span>
+          </div>
+        </main>
+        <div class="cfg-floating-save-wrap">
+          <button type="button" class="cfg-btn-save-pill" onclick="submitSupport()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            <span>Enviar ao suporte</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 7.12 MUDAR DE CONTA -->
+      <section id="cfg-screen-mudar-conta" class="cfg-screen">
+        <header class="cfg-sub-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-sub-header-title">Mudar de conta</h1>
+        </header>
+        <main class="cfg-switch-account-body no-scrollbar">
+          <p class="cfg-switch-account-limit">Só permitimos 3 contas.</p>
+          <div id="accountSlotsList"></div>
+        </main>
+      </section>
+
+      <!-- 7.13 QUERO SAIR -->
+      <section id="cfg-screen-sair" class="cfg-screen">
+        <header class="cfg-sub-header">
+          <button type="button" class="cfg-icon-btn" onclick="goSettingsScreen('config')" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </button>
+          <h1 class="cfg-sub-header-title">Quero sair</h1>
+        </header>
+        <main class="cfg-logout-body">
+          <h2 class="cfg-logout-title">Deseja sair da sua conta?</h2>
+          <p class="cfg-logout-text">Ao sair, você perderá o acesso à sua conta, mas seu perfil e seus dados continuarão salvos.</p>
+          <p class="cfg-logout-text">Você será direcionado para a tela de login ou início.</p>
+        </main>
+        <div class="cfg-floating-save-wrap">
+          <button type="button" class="cfg-btn-save-pill" onclick="handleSettingsLogout()">Sair</button>
+        </div>
+      </section>
+
+      <div id="miniToast" class="cfg-mini-toast"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       8. BOTTOM SHEET: COMPARTILHAR PERFIL
+       ======================================================================= -->
+  <div id="share-sheet-backdrop" class="hidden fixed inset-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-[75] bg-black/55 flex items-end" onclick="closeShareSheet()">
+    <div class="w-full bg-white text-black rounded-t-[26px] pt-4 pb-6 px-4 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-3.5 pb-4 border-b border-[#EFEFEF]">
+        <div class="w-12 h-12 rounded-xl border border-zinc-200 bg-white flex items-center justify-center shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3F3F46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[14px] font-semibold text-black truncate">Confira meu perfil no Koneat!</p>
+          <p id="share-profile-url" class="text-[13px] text-[#71717A] truncate">microprojeto.github.io</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2 py-4 border-b border-[#EFEFEF] text-center">
+        <button type="button" onclick="shareViaApp('Gmail')" class="flex flex-col items-center gap-1.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#F8FAFC] border border-zinc-100 flex items-center justify-center">
+            <svg width="24" height="24" viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z" />
+            </svg>
+          </div>
+          <span class="text-[11px] text-zinc-700 font-medium">Gmail</span>
+        </button>
+
+        <button type="button" onclick="shareViaApp('Mensagens')" class="flex flex-col items-center gap-1.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#EFF6FF] flex items-center justify-center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#2563EB">
+              <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+            </svg>
+          </div>
+          <span class="text-[11px] text-zinc-700 font-medium">Mensagens</span>
+        </button>
+
+        <button type="button" onclick="shareViaApp('Conversas')" class="flex flex-col items-center gap-1.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#EFF6FF] flex items-center justify-center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#0084FF">
+              <path d="M12 2C6.48 2 2 6.15 2 11.27c0 2.91 1.45 5.51 3.72 7.21V22l3.4-1.87c.91.25 1.88.39 2.88.39 5.52 0 10-4.15 10-9.27S17.52 2 12 2zm1 12.46-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z" />
+            </svg>
+          </div>
+          <span class="text-[11px] text-zinc-700 font-medium">Conversas</span>
+        </button>
+
+        <button type="button" onclick="shareViaApp('Mais')" class="flex flex-col items-center gap-1.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#F4F4F5] flex items-center justify-center text-black">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="5" cy="12" r="2"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="19" cy="12" r="2"></circle>
+            </svg>
+          </div>
+          <span class="text-[11px] text-zinc-700 font-medium">Mais</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2 pt-4 text-center">
+        <button type="button" onclick="copyShareLink()" class="flex flex-col items-center gap-1.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#F4F4F5] flex items-center justify-center text-black">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </div>
+          <span class="text-[11px] text-zinc-700 font-medium leading-tight">Copiar</span>
+        </button>
+
+        <button type="button" onclick="closeShareSheet(); openToast('Captura de tela do perfil salva!')" class="flex flex-col items-center gap-1.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#F4F4F5] flex items-center justify-center text-black">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+          </div>
+          <span class="text-[11px] text-zinc-700 font-medium leading-tight">Captura de tela...</span>
+        </button>
+
+        <button type="button" onclick="closeShareSheet(); openToast('Guia enviada para seus dispositivos')" class="flex flex-col items-center gap-1.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#F4F4F5] flex items-center justify-center text-black">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <span class="text-[11px] text-zinc-700 font-medium leading-tight">Enviar a guia...</span>
+        </button>
+
+        <button type="button" onclick="openQrCodePreview()" class="flex flex-col items-center gap-1.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#F4F4F5] flex items-center justify-center text-black">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2"></path>
+            </svg>
+          </div>
+          <span class="text-[11px] text-zinc-700 font-medium leading-tight">Código QR</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal QR Code do Perfil -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-[80] bg-black/70 flex items-center justify-center p-5" onclick="document.getElementById('qr-modal').classList.add('hidden')">
+    <div class="bg-white text-black rounded-3xl p-6 max-w-[300px] w-full text-center shadow-2xl" onclick="event.stopPropagation()">
+      <h3 class="font-extrabold text-base mb-1">QR Code Koneat</h3>
+      <p id="qr-handle-text" class="text-xs text-zinc-500 mb-4">microprojeto.github.io</p>
+      <div class="w-44 h-44 mx-auto bg-white border-2 border-black rounded-2xl p-3 flex items-center justify-center">
+        <svg viewBox="0 0 100 100" class="w-full h-full fill-black">
+          <rect x="5" y="5" width="28" height="28" rx="4" fill="none" stroke="#000" stroke-width="6" />
+          <rect x="13" y="13" width="12" height="12" />
+          <rect x="67" y="5" width="28" height="28" rx="4" fill="none" stroke="#000" stroke-width="6" />
+          <rect x="75" y="13" width="12" height="12" />
+          <rect x="5" y="67" width="28" height="28" rx="4" fill="none" stroke="#000" stroke-width="6" />
+          <rect x="13" y="75" width="12" height="12" />
+          <rect x="42" y="10" width="8" height="8" /><rect x="52" y="18" width="8" height="16" />
+          <rect x="10" y="42" width="16" height="8" /><rect x="34" y="42" width="14" height="14" />
+          <rect x="56" y="44" width="10" height="10" /><rect x="74" y="42" width="18" height="8" />
+          <rect x="44" y="66" width="12" height="12" /><rect x="66" y="66" width="10" height="24" />
+          <rect x="82" y="74" width="12" height="16" />
+        </svg>
+      </div>
+      <button type="button" onclick="document.getElementById('qr-modal').classList.add('hidden')" class="mt-5 w-full bg-black text-white font-bold text-xs py-2.5 rounded-full">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Modal de Comentários -->
+  <div id="comments-modal" class="hidden fixed inset-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-[75] bg-black/60 flex items-end" onclick="closeCommentsModal()">
+    <div class="w-full bg-white text-black rounded-t-3xl p-4 max-h-[72dvh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="w-10 h-1 bg-zinc-300 rounded-full mx-auto mb-3"></div>
+      <div class="flex items-center justify-between pb-2.5 border-b border-zinc-100">
+        <h3 class="font-bold text-sm">Comentários</h3>
+        <button type="button" onclick="closeCommentsModal()" class="text-xs font-semibold text-zinc-500">Fechar</button>
+      </div>
+      <div id="comments-list" class="flex-1 overflow-y-auto py-3 space-y-3 min-h-[150px] no-scrollbar"></div>
+      <form onsubmit="submitComment(event)" class="pt-2 border-t border-zinc-100 flex items-center gap-2">
+        <input id="comment-input" type="text" placeholder="Adicione um comentário..." class="flex-1 bg-[#F4F6F9] rounded-full px-4 py-2 text-xs text-black outline-none" />
+        <button type="submit" class="bg-black text-white font-bold text-xs px-4 py-2 rounded-full">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Visualizador de Story -->
+  <div id="story-viewer" class="hidden">
+    <div class="relative flex-1 w-full bg-black overflow-hidden flex items-center justify-center">
+      <img id="story-view-img" class="hidden w-full h-full object-contain z-0" alt="Story" />
+      <video id="story-view-video" class="hidden w-full h-full object-contain z-0" playsinline></video>
+
+      <div class="absolute inset-0 z-[5] grid grid-cols-2">
+        <button type="button" onclick="prevStorySlide()" aria-label="Story anterior" class="w-full h-full bg-transparent border-0 cursor-pointer"></button>
+        <button type="button" onclick="nextStorySlide()" aria-label="Próximo story" class="w-full h-full bg-transparent border-0 cursor-pointer"></button>
+      </div>
+
+      <div class="absolute top-0 inset-x-0 z-20 px-3.5 pt-3 pb-6 bg-gradient-to-b from-black/75 via-black/35 to-transparent pointer-events-none">
+        <div id="story-progress-segments" class="flex items-center gap-1.5 w-full mb-3.5"></div>
+
+        <div class="flex items-center justify-between gap-2 pointer-events-auto">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="relative w-10 h-10 shrink-0">
+              <div class="w-full h-full rounded-full bg-[#3A3A3C] flex items-center justify-center overflow-hidden">
+                <svg id="story-header-avatar-svg" class="w-full h-full" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <circle cx="50" cy="40" r="15" fill="#D1D5DB"></circle>
+                  <path d="M14 98C16 74 30 62 50 62C70 62 84 74 86 98Z" fill="#D1D5DB"></path>
+                </svg>
+                <img id="story-header-avatar-img" src="" alt="" class="hidden w-full h-full object-cover" />
+              </div>
+              <button
+                type="button"
+                onclick="openStoryCreatorFromViewer()"
+                aria-label="Adicionar ao story"
+                class="absolute -bottom-0.5 -right-0.5 w-[18px] h-[18px] rounded-full bg-[#2563EB] text-white border-[1.5px] border-black flex items-center justify-center text-[12px] font-bold leading-none"
+              >
+                +
+              </button>
+            </div>
+
+            <div class="min-w-0">
+              <p id="story-view-user" class="text-[14px] font-bold text-white leading-tight truncate">Koneat</p>
+              <p id="story-view-time" class="text-[12px] text-[#D4D4D8] leading-tight mt-0.5">Há 19h</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 text-white">
+            <button
+              type="button"
+              onclick="openStoryCreatorFromViewer()"
+              aria-label="Criar story"
+              class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-95"
+            >
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              onclick="deleteCurrentStory()"
+              aria-label="Excluir story"
+              class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-95"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              onclick="closeStoryViewer()"
+              aria-label="Fechar story"
+              class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-95"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="story-caption-overlay" class="hidden absolute bottom-3 inset-x-4 z-10 pointer-events-none text-center">
+        <span id="story-view-caption" class="inline-block bg-black/65 text-white text-xs px-3.5 py-1.5 rounded-full"></span>
+      </div>
+    </div>
+
+    <div class="w-full px-3.5 pt-2.5 pb-4 bg-black z-20 flex items-center gap-3">
+      <form onsubmit="submitStoryReply(event)" class="story-reply-pill">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        <input
+          id="story-reply-input"
+          type="text"
+          placeholder="Reaga a esse story"
+          onfocus="pauseStoryProgress()"
+          onblur="resumeStoryProgress()"
+        />
+        <button type="submit" aria-label="Enviar reação" class="text-white/85 hover:text-white p-0.5 shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </form>
+
+      <button
+        type="button"
+        onclick="openToast('Visualizações do story')"
+        class="flex items-center gap-1.5 text-white px-1 py-1 shrink-0 active:opacity-75"
+        aria-label="Visualizações"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span id="story-views-count" class="text-[14px] font-medium tabular-nums">0</span>
+      </button>
+
+      <button
+        type="button"
+        id="story-like-btn"
+        onclick="toggleStoryLike()"
+        class="p-1.5 text-white shrink-0 active:scale-90 transition-transform"
+        aria-label="Curtir story"
+      >
+        <svg id="story-like-icon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Flutuante Estável -->
+  <div id="toast-box" class="pointer-events-none fixed top-14 left-1/2 -translate-x-1/2 z-[90] opacity-0">
+    <div class="bg-zinc-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+      <span id="toast-text">Aviso</span>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
